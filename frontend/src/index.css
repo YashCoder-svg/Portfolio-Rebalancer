@@ -97,15 +97,27 @@ textarea {
 }
 
 .sidebar-shell {
-  @apply sticky top-5 h-[calc(100vh-2.5rem)] flex-col justify-between rounded-[2rem] border border-white/8 bg-[linear-gradient(180deg,rgba(10,16,24,0.95),rgba(7,12,19,0.98))] p-7 shadow-[0_28px_80px_rgba(0,0,0,0.34)];
+  @apply sticky top-5 h-[calc(100vh-2.5rem)] flex-col justify-between rounded-[2rem] border border-white/8 bg-[linear-gradient(180deg,rgba(10,16,24,0.96),rgba(7,12,19,0.99))] p-7 shadow-[0_28px_80px_rgba(0,0,0,0.34)];
 }
 
 .sidebar-link {
-  @apply flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm font-medium text-slate-400 transition duration-200 hover:bg-white/[0.04] hover:text-white;
+  @apply flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-[15px] font-medium text-slate-400 transition duration-200 hover:bg-white/[0.04] hover:text-white;
+}
+
+.sidebar-link__icon {
+  @apply flex h-9 w-9 items-center justify-center rounded-xl border border-white/6 bg-white/[0.02] text-slate-400 transition duration-200;
 }
 
 .sidebar-link--active {
-  @apply bg-[linear-gradient(90deg,rgba(245,185,92,0.16),rgba(79,209,197,0.08))] text-white shadow-[inset_0_0_0_1px_rgba(245,185,92,0.08)];
+  @apply bg-[linear-gradient(90deg,rgba(245,185,92,0.16),rgba(79,209,197,0.06))] text-white shadow-[inset_0_0_0_1px_rgba(245,185,92,0.08)];
+}
+
+.sidebar-link--active .sidebar-link__icon {
+  @apply border-[#f5b95c]/20 bg-[#f5b95c]/10 text-[#f5cb83];
+}
+
+.sidebar-account {
+  @apply rounded-[1.75rem] border border-white/8 bg-[linear-gradient(180deg,rgba(18,27,39,0.96),rgba(12,18,27,0.98))] p-5 shadow-[0_18px_50px_rgba(0,0,0,0.22)];
 }
 
 .topbar-shell {

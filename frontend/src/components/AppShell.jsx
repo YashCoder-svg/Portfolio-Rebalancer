@@ -61,7 +61,7 @@ function AppShell() {
       <div className="mx-auto grid min-h-screen max-w-[1720px] gap-8 px-5 py-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:px-7 lg:py-6">
         <aside className="sidebar-shell hidden lg:flex">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-4">
               <div className="rounded-2xl bg-gradient-to-br from-[#f5b95c] to-[#e88f4d] p-3 text-[#111722] shadow-[0_18px_50px_rgba(245,185,92,0.25)]">
                 <ShieldCheck className="h-6 w-6" />
               </div>
@@ -70,11 +70,16 @@ function AppShell() {
                 <h1 className="hero-heading mt-1 text-2xl font-bold tracking-tight text-white">Rebalancer</h1>
               </div>
             </div>
-            <p className="mt-5 text-sm leading-6 text-slate-400">
+            <p className="mt-6 max-w-[220px] text-sm leading-6 text-slate-400">
               A SaaS workspace for allocation control, AI-assisted rebalancing, premium analytics, and subscription-ready growth.
             </p>
 
-            <nav className="mt-10 space-y-3">
+            <div className="mt-10 flex items-center justify-between pr-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Navigation</p>
+              <span className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent ml-4" />
+            </div>
+
+            <nav className="mt-5 space-y-3 pr-4">
               {navItems.map((item) => {
                 const Icon = item.icon
                 return (
@@ -85,19 +90,26 @@ function AppShell() {
                       `sidebar-link ${isActive ? 'sidebar-link--active' : ''}`.trim()
                     }
                   >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
+                    <span className="sidebar-link__icon">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <span>{item.label}</span>
                   </NavLink>
                 )
               })}
             </nav>
           </div>
 
-          <div className="premium-panel p-4">
-            <p className="text-xs uppercase tracking-[0.22em] text-slate-500">Signed in as</p>
-            <p className="mt-3 text-sm font-semibold text-white">{user?.full_name}</p>
-            <p className="text-sm text-slate-400">{user?.email}</p>
-            <button type="button" onClick={logout} className="btn-secondary mt-4 w-full">
+          <div className="sidebar-account">
+            <p className="text-[11px] uppercase tracking-[0.26em] text-slate-500">Signed in as</p>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="profile-avatar">{user?.full_name?.[0] ?? 'U'}</span>
+              <div className="min-w-0">
+                <p className="truncate text-base font-semibold text-white">{user?.full_name}</p>
+                <p className="truncate text-sm text-slate-400">{user?.email}</p>
+              </div>
+            </div>
+            <button type="button" onClick={logout} className="btn-secondary mt-5 w-full justify-center">
               <LogOut className="mr-2 h-4 w-4" />
               Logout
             </button>
